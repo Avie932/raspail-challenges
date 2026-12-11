@@ -163,6 +163,7 @@ main.band{padding:14px 12px 28px}
 .chatlist{height:260px}
 dialog{width:calc(100vw - 16px);max-width:none}
 }
+.foot{text-align:center;font-size:13px;color:var(--mut);padding:18px 12px 24px;background:#fff;border-top:1px solid var(--rule)}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header><div class="band">
@@ -177,6 +178,8 @@ dialog{width:calc(100vw - 16px);max-width:none}
   <section id="v-saisie" hidden></section>
   <section id="v-equipes" hidden></section>
 </main>
+<footer class="foot">© <span id="cpY">2026</span> Avie · Raspail Challenges</footer>
+<script>document.getElementById('cpY').textContent=new Date().getFullYear()</script>
 <dialog id="dlg"><form id="dlgForm" method="dialog"></form></dialog>
 <script src="supabase.js"></script>
 <script src="config.js"></script>
