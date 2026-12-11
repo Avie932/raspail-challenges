@@ -163,7 +163,7 @@ main.band{padding:14px 12px 28px}
 .chatlist{height:260px}
 dialog{width:calc(100vw - 16px);max-width:none}
 }
-.foot{text-align:center;font-size:13px;color:var(--mut);padding:18px 12px 24px;background:#fff;border-top:1px solid var(--rule)}
+.foot a{color:var(--navy);font-weight:600}#legal h3::before{display:none}#legal p{font-size:15px;margin:6px 0 0}.foot{text-align:center;font-size:13px;color:var(--mut);padding:18px 12px 24px;background:#fff;border-top:1px solid var(--rule)}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header><div class="band">
@@ -178,8 +178,14 @@ dialog{width:calc(100vw - 16px);max-width:none}
   <section id="v-saisie" hidden></section>
   <section id="v-equipes" hidden></section>
 </main>
-<footer class="foot">© <span id="cpY">2026</span> Avie · Raspail Challenges</footer>
-<script>document.getElementById('cpY').textContent=new Date().getFullYear()</script>
+<footer class="foot">© <span id="cpY">2026</span> Avie · Raspail Challenges · Tous droits réservés · <a href="#" id="legalLink">Mentions légales</a></footer>
+<dialog id="legal"><form method="dialog" style="padding:22px"><h2>Mentions légales</h2>
+<h3 style="margin-top:16px">Éditeur</h3><p>Raspail Challenges est une application créée et éditée par Avie, à titre personnel.</p>
+<h3 style="margin-top:16px">Hébergement</h3><p>Site hébergé par GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Données de l'application stockées chez Supabase, Inc.</p>
+<h3 style="margin-top:16px">Propriété intellectuelle</h3><p>L'application, son code, sa présentation et ses contenus sont la propriété d'Avie et sont protégés par le Code de la propriété intellectuelle. Toute reproduction, représentation, modification ou diffusion, totale ou partielle, sans autorisation écrite préalable d'Avie est interdite et constitue une contrefaçon (articles L.122-4 et L.335-2 du Code de la propriété intellectuelle).</p>
+<h3 style="margin-top:16px">Données</h3><p>Les challengers sont identifiés uniquement par un pseudo et un émoji. Aucune adresse e-mail ni donnée personnelle des participants n'est collectée.</p>
+<div class="row" style="justify-content:flex-end;margin-top:16px"><button>Fermer</button></div></form></dialog>
+<script>document.getElementById('cpY').textContent=new Date().getFullYear();document.getElementById('legalLink').onclick=e=>{e.preventDefault();document.getElementById('legal').showModal()}</script>
 <dialog id="dlg"><form id="dlgForm" method="dialog"></form></dialog>
 <script src="supabase.js"></script>
 <script src="config.js"></script>
