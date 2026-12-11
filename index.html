@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raspail Challenges</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20fill%3D%22%231d2183%22/%3E%3Crect%20x%3D%227%22%20y%3D%2227%22%20width%3D%2211%22%20height%3D%2214%22%20fill%3D%22%235fb3a8%22/%3E%3Crect%20x%3D%2218.5%22%20y%3D%2219%22%20width%3D%2211%22%20height%3D%2222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2231%22%20width%3D%2211%22%20height%3D%2210%22%20fill%3D%22%233d8689%22/%3E%3Crect%20x%3D%225%22%20y%3D%2241%22%20width%3D%2238%22%20height%3D%222.5%22%20fill%3D%22%23c99a2e%22/%3E%3Cpolygon%20points%3D%2224.0%2C5.0%2025.6%2C9.2%2030.2%2C9.5%2026.7%2C12.4%2027.8%2C16.8%2024.0%2C14.3%2020.2%2C16.8%2021.3%2C12.4%2017.8%2C9.5%2022.4%2C9.2%22%20fill%3D%22%23e8b83a%22/%3E%3Ctext%20x%3D%2224%22%20y%3D%2235%22%20text-anchor%3D%22middle%22%20font-family%3D%22Barlow%20Condensed%2CArial%20Narrow%2Csans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2213%22%20fill%3D%22%231d2183%22%3E1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&family=Barlow+Condensed:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un bulletin de résultats sobre et motivant, ton d'agence, pas de gadgets
+   IDEA: le tableau d'affichage des résultats d'agence, avec podium et barres d'objectif
+   PICTURE: le podium et le classement du challenge actif, en haut, tout de suite
+   COLOUR and TYPE: couleurs CIC : bleu #25368b dominant, vert #007c82 en soutien, rouge #e53812 en accent ; or/argent/bronze du podium ; Libre Caslon titres + Inter
+   LAYOUT: barre d'onglets, puis podium à gauche et classement à droite, une colonne sous 600px */
+:root{color-scheme:light;--bg:light-dark(#fff,#0f1514);--ink:light-dark(#1c2624,#e8f0ee);--mut:light-dark(#66736f,#9fb0ab);--rule:light-dark(#e9efed,#233230);--teal:light-dark(#0e7f72,#6fd6c4);--teal2:light-dark(#eaf8f4,#15241f);--green:light-dark(#5ccdb3,#4fbfa6);--red:#5ccdb3;--card:light-dark(#fff,#141c1b);--lg:light-dark(#dff5ee,#1b3a33);--lgb:light-dark(#bfe9dc,#2a5248);--gold:#c99a2e;--silver:#9aa3ab;--bronze:#b06b3a;--warn:light-dark(#c4300f,#ff8a6b)}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}html,body{background:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(26px,4vw,36px)}h2{font-size:clamp(22px,3vw,30px)}h3{font-size:19px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+header{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--rule);position:relative;z-index:2}
+header h1{color:var(--ink)!important}header small{color:var(--mut)}
+header nav a{color:var(--ink)}header nav a[aria-current]{background:transparent;box-shadow:inset 0 -3px 0 #e2001a;color:var(--teal)}
+header .who button{background:var(--lg);color:var(--teal);border-color:var(--lgb);border-radius:99px}
+header .band{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:18px}
+header h1{color:#fff}header small{display:block;font:500 13px Inter,sans-serif;opacity:.8}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current]{background:rgba(255,255,255,.16);box-shadow:inset 0 -3px 0 var(--red)}
+.who{display:flex;gap:6px;align-items:center;font-size:14px}.who[hidden]{display:none}
+.who button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}.who button[aria-pressed=true]{background:#fff;color:#25368b}
+.note{font-size:14px;color:var(--mut);margin:6px 0 0}
+.banner{background:var(--teal2);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:16px}
+button,.btn{font:600 15px Inter,sans-serif;border-radius:99px;border:1px solid var(--teal);background:var(--teal);color:#fff;padding:10px 16px;min-height:44px;cursor:pointer}
+button.ghost{background:transparent;color:var(--teal)}button.sm{min-height:36px;padding:6px 10px;font-size:14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.spread{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+.chip{border:1px solid var(--rule);background:var(--card);color:var(--ink);font-weight:500}
+.chip[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--teal2);color:var(--teal);white-space:nowrap}
+.tag.draft{background:var(--card);color:var(--mut)}.tag.done{background:#f3e7c9;color:#6b4e0d}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;min-height:280px;margin-top:20px}
+.step{text-align:center}.step .blk{border-radius:10px 10px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:10px;font:700 28px "Libre Caslon Text",serif;color:#fff;box-shadow:inset 0 3px 0 rgba(255,255,255,.35)}
+.step .nm{font-weight:600;font-size:15px;line-height:1.25;margin-bottom:2px;overflow-wrap:anywhere}.step .sc{font-size:14px;color:var(--mut);margin-bottom:6px;white-space:nowrap}
+.p1 .blk{height:150px;background:var(--gold)}.p2 .blk{height:110px;background:var(--silver)}.p3 .blk{height:80px;background:var(--bronze)}
+.base{height:10px;background:var(--rule);border-radius:0 0 6px 6px}
+.rank{list-style:none;margin:0;padding:0}
+.rank li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--rule);align-items:center}
+.rank .pos{font:700 18px "Libre Caslon Text",serif;color:var(--mut);text-align:right}
+.rank .v{font-variant-numeric:tabular-nums;font-weight:600;text-align:right;white-space:nowrap}
+.bar{grid-column:2/4;height:8px;background:var(--teal2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .5s}
+.bar i.ok{background:var(--gold)}.chip[aria-pressed=true]{background:var(--green);border-color:var(--green)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.badge{display:inline-flex;width:34px;height:34px;border-radius:9px;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px}
+.card h3{margin-bottom:6px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:middle}
+th{font-size:13px;color:var(--mut);font-weight:600}td.num,th.num{text-align:right}
+td input[type=number]{max-width:120px;text-align:right}
+.scroll{overflow-x:auto}.empty{color:var(--mut);padding:24px 0}
+.kpis{display:flex;flex-wrap:wrap;gap:12px 28px;margin:14px 0}.kpis b{display:block;font:400 26px "Libre Caslon Text",serif}.kpis span{font-size:13px;color:var(--mut)}
+.rw{border-top:1px solid var(--rule);padding:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+dialog{border:0;border-radius:14px;padding:0;width:min(560px,94vw);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,20,22,.55)}dialog form{padding:22px}
+.admin-only{}body.emp .admin-only{display:none!important}
+.saved{font-size:13px;color:var(--teal);min-width:5em}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-size:13px}.stack td:empty{display:none}.podium{min-height:230px}.rank li{grid-template-columns:2.2em minmax(0,1fr)}.rank .v{grid-column:2;text-align:left}.bar{grid-column:2}.step .sc{white-space:normal;font-size:13px}.p1 .blk{height:120px}.p2 .blk{height:90px}.p3 .blk{height:64px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+/* style : en-tête blanc, bandeau vert sauge, boutons marine à ombre décalée, titres condensés, sections sur gris clair */
+:root{--navy:#1d2183;--navy2:#0f1250;--sage:#417d6e;--teal:#2e6f63;--green:#3d8689;--lg:#e6f0ed;--lgb:#c9ddd7;--bg:#fff;--card:#fff;--rule:#e3e5e4;--ink:#1d1d1f;--mut:#5d6361}
+body{font-family:Manrope,Inter,system-ui,sans-serif;background:#fff}
+h1,h2,h3,.kpis b,.rank .pos,.step .blk{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;letter-spacing:0}
+h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:22px}
+main.band{max-width:none;background:#f1f1f1;min-height:80vh}main.band>*{max-width:1240px;margin-inline:auto}
+header{border-bottom:1px solid var(--rule)}header h1{color:var(--navy)!important;font-size:clamp(28px,3.4vw,38px)}
+header nav a{color:var(--ink);font-weight:500}header nav a[aria-current]{box-shadow:inset 0 -3px 0 var(--green);color:var(--green)}
+header .who button{background:transparent!important;border:0!important;color:#d2431f!important;font-size:17px;font-weight:700;box-shadow:none!important;padding-inline:4px}
+button,.btn{border-radius:0;background:var(--navy);color:#fff;border:0;box-shadow:4px 4px 0 var(--navy2);font-weight:700}button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--navy2)}
+button.ghost{background:#fff;color:var(--navy);border:1px solid var(--navy);box-shadow:none}
+.chip{background:#fff;color:var(--ink);border:1px solid var(--rule);box-shadow:none;font-weight:600}.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card{border-radius:0;border:0;box-shadow:none;background:#fff}
+.tag{border-radius:0;background:var(--lg);color:var(--teal)}
+input,select,textarea{border-radius:2px;border-color:#cfd3d1}
+dialog{border-radius:0}
+.spread h2::before,#v-classement h3::before{content:"";display:inline-block;width:.55em;height:.55em;background:var(--green);margin-right:.45em;vertical-align:.05em}
+.hero{gap:0;background:#fff}
+.hero>div{padding:clamp(20px,3vw,40px)}
+.hero>div:first-child{background:var(--sage);color:#fff}
+.hero>div:first-child h2{color:#fff}.hero>div:first-child .note,.hero>div:first-child .kpis span,.hero>div:first-child .step .sc{color:rgba(255,255,255,.82)}
+.hero>div:first-child .tag{background:rgba(255,255,255,.16);color:#fff}
+.hero>div:first-child .chip{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}.hero>div:first-child .chip[aria-pressed=true]{background:#fff;color:var(--sage)}
+.hero>div:first-child .base{background:rgba(255,255,255,.3)}.hero>div:first-child .nm{color:#fff!important}
+.bar{background:var(--lg)}.bar i{background:var(--green)}
+#v-classement>.chips{margin-top:0}
+.drop{border:2px dashed var(--lgb);background:#fff;padding:18px;text-align:center;color:var(--mut);margin-top:8px}.drop.on{border-color:var(--green);background:var(--lg)}.drop[data-busy]:not([data-busy=""])::after{content:" · " attr(data-busy)}
+.help a{color:var(--navy);font-weight:600;flex:1 1 200px;overflow-wrap:anywhere}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,.16);padding:2px 10px;white-space:nowrap}.live i{width:9px;height:9px;border-radius:50%;background:#ff6b5e;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,107,94,.7)}70%{box-shadow:0 0 0 9px rgba(255,107,94,0)}100%{box-shadow:0 0 0 0 rgba(255,107,94,0)}}
+.rank li.flash{animation:flash 2s ease-out}@keyframes flash{0%{background:#fff1bf}100%{background:transparent}}
+.mv{font-size:12px;font-weight:800;margin-left:6px}.mv.up{color:#1f8a4c}.mv.down{color:#c0392b}
+.bar i{transition:width .9s cubic-bezier(.2,.8,.2,1)}
+@media(prefers-reduced-motion:reduce){.live i,.rank li.flash{animation:none}.bar i{transition:none}}
+.brand{display:flex;align-items:center;gap:14px}.brand .logo{width:52px;height:52px;flex:none;box-shadow:4px 4px 0 #3d8689}
+@media(max-width:600px){.brand .logo{width:42px;height:42px}}
+.calbtn{background:#fff;color:var(--navy);border:1px solid var(--navy);box-shadow:none;min-width:46px;padding:0;display:inline-flex;align-items:center;justify-content:center;flex:none}
+#cD::-webkit-calendar-picker-indicator,#cF::-webkit-calendar-picker-indicator{display:none}
+.cal[hidden]{display:none}
+.cal{border:1px solid var(--rule);padding:10px 12px;margin-top:10px;background:#fff}
+.calh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.calh b{text-transform:capitalize;font-size:16px}.calh button{min-width:44px;font-size:20px;line-height:1}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.dow{font-size:12px;color:var(--mut);font-weight:700;padding:4px 0}
+.cal .day{background:transparent;color:var(--ink);box-shadow:none;border:0;min-height:40px;padding:0;font-weight:500;font-size:15px;border-radius:0}
+.cal .day:hover{background:var(--lg);filter:none}.cal .day.in{background:var(--lg)}
+.cal .day.s,.cal .day.e{background:var(--navy);color:#fff;font-weight:700}
+.cal .day.today{box-shadow:inset 0 0 0 2px var(--green)}
+.chat{margin-top:24px}.chatlist{height:320px;overflow-y:auto;background:#f7f8f8;border:1px solid var(--rule);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:80%;background:#fff;border:1px solid var(--rule);padding:6px 10px;align-self:flex-start}.msg.me{align-self:flex-end;background:var(--lg);border-color:var(--lgb)}.msg.adm{border-left:3px solid var(--navy)}
+.mh{display:flex;gap:8px;align-items:baseline;font-size:13px}.mh span{color:var(--mut);font-size:12px}.mt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.msg .x{background:transparent;color:var(--mut);box-shadow:none;border:0;min-height:0;padding:0 4px;margin-left:auto;font-size:16px;line-height:1}
+.chatf{display:flex;gap:8px;margin-top:10px}.chatf select{width:auto;max-width:38%}.chatf input{flex:1}
+.chatlive{background:var(--lg);color:var(--teal)}
+@media(max-width:600px){.chatf{flex-wrap:wrap}.chatf select{max-width:none;width:100%}}
+.emogrid{max-height:250px;overflow-y:auto;border:1px solid var(--rule);padding:4px 10px 10px;margin-top:10px;background:#fff}
+.emogrid .emo{background:transparent;box-shadow:none;border:0;color:inherit;font-size:22px;min-width:42px;min-height:42px;padding:2px;border-radius:6px}.emogrid .emo:hover{background:var(--lg);filter:none}
+button,.btn{background:var(--navy);color:#fff;border:0;box-shadow:4px 4px 0 var(--navy2)}button.ghost{background:#fff;color:var(--navy);border:1px solid var(--navy);box-shadow:none}.chip{background:#fff;color:var(--ink);border:1px solid var(--rule);box-shadow:none}.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}.hero>div:first-child .chip{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}.hero>div:first-child .chip[aria-pressed=true]{background:#fff;color:var(--sage)}
+button:hover{filter:brightness(1.08)}
+.card{border-color:var(--rule);box-shadow:0 1px 3px rgba(0,0,0,.04)}.tag{background:var(--lg);color:var(--teal)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav a:focus-visible{outline-color:var(--green)}
+
+/* ---------- téléphone ---------- */
+@media(max-width:600px){
+header .band{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding-block:10px 0}
+.brand{gap:10px;min-width:0}.brand .logo{width:38px!important;height:38px!important;box-shadow:3px 3px 0 #3d8689}header h1{font-size:24px!important;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header small{display:none!important}
+header .who{grid-column:2;grid-row:1}header .who button{font-size:15px;min-height:40px;white-space:nowrap}
+#nav{grid-column:1/-1;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:8px;border-top:1px solid var(--rule)}#nav::-webkit-scrollbar{display:none}
+#nav a{flex:1 0 auto;justify-content:center;padding:8px 12px;font-size:15px}
+main.band{padding:14px 12px 28px}
+.hero>div{padding:16px}
+.podium{min-height:0!important;margin-top:12px}.p1 .blk{height:84px!important}.p2 .blk{height:62px!important}.p3 .blk{height:44px!important}.step .blk{font-size:22px;padding-top:6px}.step .nm{font-size:14px}
+.kpis{gap:8px 18px;margin:10px 0}.kpis b{font-size:22px}
+.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:8px -12px 14px;padding:2px 12px 6px}.chips::-webkit-scrollbar{display:none}.chips>*{flex:none}
+.spread{gap:8px}.spread h2{font-size:26px}.spread>select{width:100%!important}
+.cards{grid-template-columns:minmax(0,1fr)!important}
+.card>.row:last-child{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card>.row:last-child>.row{display:contents}.card>.row:last-child button{width:100%}
+.sai tr{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--rule)}
+.sai td{padding:0!important}.sai td::before{display:none!important}
+.sai .nm{grid-column:1}.sai .pc{grid-column:2;grid-row:1;text-align:end;color:var(--mut);font-size:13px}
+.sai .tm{grid-column:1/-1;font-size:13px;color:var(--mut)}
+.sai .in{grid-column:1}.sai .in input{width:100%;min-height:44px;font-size:17px}
+.sai .qk{grid-column:2}.sai .qk .row{gap:6px;flex-wrap:nowrap}.sai .qk button{min-width:44px;min-height:44px;padding-inline:8px}
+.sai .saved{grid-column:1/-1;font-size:12px;color:var(--mut)}
+.chatlist{height:260px}
+dialog{width:calc(100vw - 16px);max-width:none}
+}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header><div class="band">
+  <div class="brand"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#1d2183"/><rect x="7" y="27" width="11" height="14" fill="#5fb3a8"/><rect x="18.5" y="19" width="11" height="22" fill="#fff"/><rect x="30" y="31" width="11" height="10" fill="#3d8689"/><rect x="5" y="41" width="38" height="2.5" fill="#c99a2e"/><polygon points="24.0,5.0 25.6,9.2 30.2,9.5 26.7,12.4 27.8,16.8 24.0,14.3 20.2,16.8 21.3,12.4 17.8,9.5 22.4,9.2" fill="#e8b83a"/><text x="24" y="35" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="13" fill="#1d2183">1</text></svg><div><h1>Raspail Challenges</h1><small>Suivi des challenges commerciaux de l'agence</small></div></div>
+  <nav id="nav"><a href="#classement">Classement</a><a href="#challenges">Challenges</a><a class="admin-only" href="#saisie">Saisie</a><a href="#equipes">Challengers</a></nav>
+  <div class="who"><button class="sm" id="login">Connexion admin</button></div>
+</div></header>
+<main class="band">
+  <div id="status" class="banner">Chargement des données…</div>
+  <section id="v-classement"></section>
+  <section id="v-challenges" hidden></section>
+  <section id="v-saisie" hidden></section>
+  <section id="v-equipes" hidden></section>
+</main>
+<dialog id="dlg"><form id="dlgForm" method="dialog"></form></dialog>
+<script src="supabase.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const S={teams:[],employees:[],challenges:[],scores:[]};
+const COLS=['teams','employees','challenges','scores','chat'];S.chat=[];
+const CFG=window.RASPAIL_CONFIG||{};
+let store=null, sel=null, view='classement', canWrite=true, sb=null;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtD=s=>{if(!s)return '';const[y,m,d]=String(s).split('-');return esc(d+'/'+m+'/'+y)};
+const nf=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2});
+const fmtSize=b=>!b?'':b<1e6?Math.max(1,Math.round(b/1024))+' Ko':(b/1048576).toFixed(1).replace('.',',')+' Mo';
+const blobUrl=h=>/^https:\/\//.test(h&&h.url||'')?esc(h.url):'#';
+const MODES={individual:'Individuel',team:'En équipe',mixed:'En équipe'};
+const STAT={draft:'Brouillon',active:'Actif',done:'Terminé'};
+const SECT=['Banque','Assurance','Téléphonie','Autre'];
+const PRESETS={Banque:[['Ouvertures de comptes','comptes ouverts'],['Rendez-vous épargne / crédit','RDV réalisés'],['Souscriptions produits financiers','souscriptions']],Assurance:[['Contrats Auto / Habitation / Santé','contrats'],['Devis transformés','devis transformés'],['Multi-équipement','contrats']],'Téléphonie':[['Forfaits mobiles et box fibre','ventes'],['Options et renouvellements','options'],['Challenge flash du jour','ventes']],Autre:[['Points','points']]};
+const COLORS=['#25368b','#e53812','#007c82','#8e44ad','#d9822b','#2e6fd8','#444b55','#b8336a'];
+
+/* ---------- stockage : base partagée (db) sinon navigateur ---------- */
+function localStore(){
+  const K='raspail-v1';let data;try{data=JSON.parse(localStorage.getItem(K))||{}}catch(e){data={}}
+  const subs={};const save=()=>{try{localStorage.setItem(K,JSON.stringify(data))}catch(e){}};
+  const emit=c=>subs[c]&&subs[c](Object.values(data[c]||{}));
+  return{kind:'local',sub(c,cb){subs[c]=cb;emit(c)},async set(c,id,o){(data[c]??={})[id]={...o,id};save();emit(c)},async del(c,id){if(data[c])delete data[c][id];save();emit(c)}};
+}
+function supaStore(sb){
+  const cache={},subs={};let loaded=false;
+  const emit=c=>subs[c]&&subs[c](Object.values(cache[c]||{}));
+  const apply=(c,id,data)=>{const m=(cache[c]??={});if(data)m[id]={...data,id};else delete m[id];emit(c)};
+  async function reload(){const rows=[];for(let from=0;;from+=1000){const{data,error}=await sb.from('docs').select('collection,id,data').range(from,from+999);if(error)throw error;rows.push(...data);if(data.length<1000)break}
+    for(const k of Object.keys(cache))delete cache[k];for(const r of rows)(cache[r.collection]??={})[r.id]={...r.data,id:r.id};loaded=true;COLS.forEach(emit)}
+  return{kind:'db',reload,
+    async init(){sb.channel('raspail-docs').on('postgres_changes',{event:'*',schema:'public',table:'docs'},p=>{const del=p.eventType==='DELETE',r=del?p.old:p.new;if(r&&r.collection&&r.id)apply(r.collection,r.id,del?null:r.data)})
+      .subscribe(st=>{if(st==='SUBSCRIBED'&&loaded)reload().catch(()=>{})});
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&loaded)reload().catch(()=>{})});
+      await reload()},
+    sub(c,cb){subs[c]=cb;emit(c)},
+    async set(c,id,o){const data={...o,id};const{error}=await sb.from('docs').upsert({collection:c,id,data,updated_at:new Date().toISOString()});if(error)throw error;apply(c,id,data)},
+    async del(c,id){const{error}=await sb.from('docs').delete().eq('collection',c).eq('id',id);if(error)throw error;apply(c,id,null)}};
+}
+async function put(c,o){try{await store.set(c,o.id,o);return true}catch(e){denied(e);return false}}
+async function drop(c,id){try{await store.del(c,id)}catch(e){denied(e)}}
+function denied(e){const m=String(e&&(e.message||e.code)||e);const no=/row-level|security|permission|denied|jwt|42501|401|403/i.test(m);status(no?'Vous êtes en consultation : seul l\'administrateur connecté peut modifier les données. Reconnectez-vous si besoin.':'Enregistrement impossible : '+m,true);if(no)lockReadOnly()}
+function lockReadOnly(){logout()}
+function sessIn(){setRole('dir')}
+function logout(){if(sb)sb.auth.signOut().catch(()=>{});setRole('emp')}
+function setupDlg(){if(!sb){status('Disponible une fois la base Supabase branchée.');return}
+  open(`<h2>Changer le mot de passe admin</h2><label for="lP">Nouveau mot de passe (6 caractères minimum)</label><input id="lP" type="password" name="pw" required minlength="6" autocomplete="new-password"><p id="lErr" class="note" style="color:var(--warn)" role="alert"></p>`,
+  async f=>{const{error}=await sb.auth.updateUser({password:f.pw});if(error){$('#lErr').textContent='Changement impossible : '+error.message;return false}status('Mot de passe admin changé.');return true})}
+function loginDlg(){if(!sb){sessIn();return}
+  open(`<h2>Connexion admin</h2>${CFG.adminEmail?'':'<label for="lE">E-mail admin</label><input id="lE" type="email" name="em" required autocomplete="username">'}<label for="lP">Mot de passe</label><input id="lP" type="password" name="pw" required autocomplete="current-password"><p id="lErr" class="note" style="color:var(--warn)" role="alert"></p>`,
+  async f=>{const{error}=await sb.auth.signInWithPassword({email:(CFG.adminEmail||f.em||'').trim(),password:f.pw});if(!error){sessIn();return true}$('#lErr').textContent=/invalid/i.test(error.message)?'Mot de passe incorrect.':'Connexion impossible : '+error.message;return false});
+  form.querySelector('[type=submit]').textContent='Se connecter'}
+function status(t,keep){const b=$('#status');b.textContent=t;b.hidden=!t;if(!keep&&t)setTimeout(()=>{if(b.textContent===t)b.hidden=true},4000)}
+
+/* ---------- calculs ---------- */
+const team=id=>S.teams.find(t=>t.id===id);
+const emp=id=>S.employees.find(e=>e.id===id);
+const nameOf=e=>e?((e.emoji?e.emoji+' ':'')+(e.pseudo||((e.firstName||'')+' '+(e.lastName||'')).trim())):'—';
+const EMOCATS={"Visages": ["😀", "😃", "😄", "😁", "😆", "😅", "🤣", "😂", "🙂", "😉", "😊", "😇", "🥰", "😍", "🤩", "😘", "😋", "😛", "😜", "🤪", "😝", "🤑", "🤗", "🤭", "🤫", "🤔", "🤐", "🤨", "😐", "😏", "😒", "🙄", "😬", "😌", "😔", "😴", "🤯", "🤠", "🥳", "😎", "🤓", "🧐", "😕", "😮", "😲", "😳", "🥺", "😤", "😡", "🤬", "😈", "👿", "💀", "🤡", "👹", "👺", "👻", "👽", "🤖", "💩"], "Gestes": ["👍", "👎", "👊", "✊", "🤛", "🤜", "👏", "🙌", "👐", "🤝", "🙏", "✌️", "🤞", "🤟", "🤘", "👌", "🤌", "👈", "👉", "👆", "👇", "☝️", "✋", "🖐️", "🖖", "👋", "💪", "🦾", "🧠", "👀"], "Personnes": ["🦸", "🦹", "🧙", "🧚", "🧛", "🧜", "🧝", "🥷", "👮", "🕵️", "💂", "👷", "🤴", "👸", "🧑‍🚀", "🧑‍🚒", "🧑‍💻", "🧑‍💼", "🧑‍🔬", "🧑‍🍳", "🏃", "🚴", "🏄", "🏊", "🤸", "⛹️", "🏋️", "🤺", "🏇", "🧗"], "Animaux": ["🐶", "🐱", "🐭", "🐹", "🐰", "🦊", "🐻", "🐼", "🐨", "🐯", "🦁", "🐮", "🐷", "🐸", "🐵", "🐔", "🐧", "🐦", "🐤", "🦆", "🦅", "🦉", "🦇", "🐺", "🐗", "🐴", "🦄", "🐝", "🦋", "🐌", "🐞", "🐢", "🐍", "🦎", "🦖", "🦕", "🐙", "🦑", "🦀", "🐡", "🐠", "🐬", "🐳", "🦈", "🐊", "🐅", "🐆", "🦓", "🦍", "🐘", "🦛", "🦏", "🐪", "🦒", "🦘", "🐃", "🐎", "🐐", "🦌", "🐕", "🐈", "🐓", "🦚", "🦜", "🦩", "🐉", "🐲"], "Nature": ["🌵", "🌲", "🌴", "🍀", "🍁", "🌹", "🌻", "🌸", "🌈", "☀️", "🌙", "⭐", "🌟", "✨", "⚡", "🔥", "💥", "❄️", "🌊", "🌪️", "☄️", "🌍", "🪐"], "Nourriture": ["🍎", "🍊", "🍋", "🍌", "🍉", "🍇", "🍓", "🍒", "🍑", "🥭", "🍍", "🥥", "🥑", "🌶️", "🌽", "🥕", "🍔", "🍟", "🍕", "🌭", "🌮", "🍣", "🍩", "🍪", "🎂", "🍫", "🍿", "☕", "🍺", "🍾"], "Sport et jeux": ["⚽", "🏀", "🏈", "⚾", "🎾", "🏐", "🏉", "🎱", "🏓", "🏸", "🥊", "🥋", "⛳", "🏹", "🎣", "🛹", "⛷️", "🏂", "🏆", "🥇", "🥈", "🥉", "🏅", "🎖️", "🎯", "🎮", "🎲", "♟️", "🎳", "🎸", "🎺", "🥁", "🎤", "🎧", "🎬", "🎨"], "Objets": ["🚀", "✈️", "🚁", "🚗", "🏎️", "🏍️", "🚂", "⛵", "🛸", "💎", "💰", "💸", "💳", "📈", "📊", "📱", "💻", "⌚", "📷", "💡", "🔑", "🗝️", "🔨", "⚔️", "🛡️", "🧲", "🧨", "🎁", "🎉", "🎈", "👑", "🎩", "🕶️", "🧢", "⏰", "📣", "🔔"], "Symboles": ["❤️", "🧡", "💛", "💚", "💙", "💜", "🖤", "🤍", "💯", "✅", "❌", "⭕", "🔴", "🟠", "🟡", "🟢", "🔵", "🟣", "⚫", "⚪", "♠️", "♥️", "♦️", "♣️", "🔱", "⚜️", "☮️", "☯️", "♾️", "🆒", "🆕", "🆙", "🔝"], "Drapeaux": ["🏁", "🚩", "🏴", "🏳️", "🏴‍☠️", "🇫🇷", "🇧🇪", "🇨🇭", "🇨🇦", "🇲🇦", "🇩🇿", "🇹🇳", "🇸🇳", "🇨🇮", "🇮🇹", "🇪🇸", "🇵🇹", "🇩🇪", "🇬🇧", "🇺🇸", "🇧🇷", "🇯🇵"]};
+const EMO=['🦁','🐯','🦊','🐺','🦅','🐬','🦈','🚀','🔥','⚡','⭐','🏆','💎','🎯','👑','🐉'];
+const initials=t=>esc((t.icon||t.name||'?').slice(0,2).toUpperCase());
+function teamsOf(c){if(c.teamIds&&c.teamIds.length)return c.teamIds.map(team).filter(Boolean);return S.teams.filter(t=>t.challengeId===c.id)}
+const tOf=(c,e)=>(c.assign&&c.assign[e.id])||null;
+function participants(c){const sc=S.scores.filter(s=>s.challengeId===c.id);
+  return S.employees.filter(e=>e.active!==false||sc.some(s=>s.employeeId===e.id))}
+function valOf(c,e){const s=S.scores.find(s=>s.challengeId===c.id&&s.employeeId===e.id);return s?Number(s.value)||0:0}
+function indivRank(c){return participants(c).map(e=>{const v=valOf(c,e);return{id:e.id,name:nameOf(e),sub:team(tOf(c,e))?.name||(c.mode==='individual'?'':'Sans équipe'),color:team(tOf(c,e))?.color,v,pct:c.target?v/c.target:0}}).sort((a,b)=>b.v-a.v||a.name.localeCompare(b.name))}
+function teamRank(c){return teamsOf(c).map(t=>{const mem=S.employees.filter(e=>tOf(c,e)===t.id&&e.active!==false);
+  const v=S.scores.filter(s=>s.challengeId===c.id&&(c.assign||{})[s.employeeId]===t.id).reduce((a,s)=>a+(Number(s.value)||0),0);
+  const goal=(c.target||0)*Math.max(mem.length,1);return{id:t.id,name:t.name,sub:mem.length+' membre'+(mem.length>1?'s':''),color:t.color,v,pct:goal?v/goal:0}}).sort((a,b)=>b.v-a.v||a.name.localeCompare(b.name))}
+function rankFor(c,kind){return kind==='team'?teamRank(c):indivRank(c)}
+function kinds(c){return c.mode==='individual'?['indiv']:['team','indiv']}
+function winnersFor(c,r){const list=rankFor(c,r.scope||'indiv');if(r.rule==='seuil')return list.filter(x=>x.v>=Number(r.threshold||0));const n=Number(r.rule)||1;return list[n-1]&&list[n-1].v>0?[list[n-1]]:[]}
+function visibleChallenges(){return S.challenges.filter(c=>document.body.classList.contains('emp')?c.status!=='draft':true).sort((a,b)=>({active:0,draft:1,done:2}[a.status]-{active:0,draft:1,done:2}[b.status])||String(b.start).localeCompare(String(a.start)))}
+
+/* ---------- vues ---------- */
+const PREV={},MOVES={};let lastUpd=null;
+function track(c,x,i){const k=c.id+'|'+kindSel,prev=(PREV[k]||={}),mv=(MOVES[k]||={}),p=prev[x.id],pct=Math.min(100,Math.round(x.pct*100));
+  if(p&&p.r!==i)mv[x.id]={d:p.r-i,t:Date.now()};const ch=!!p&&p.v!==x.v;prev[x.id]={v:x.v,r:i,pw:pct};
+  const q=mv[x.id];return{ch,pw:ch?p.pw:pct,mv:q&&Date.now()-q.t<180000?q.d:0}}
+function rankList(list,c){if(!list.length)return '<p class="empty">Aucun participant pour l\'instant.</p>';
+  return '<ol class="rank">'+list.map((x,i)=>{const m=track(c,x,i);return `<li class="${m.ch?'flash':''}"><span class="pos">${i+1}</span><span>${x.color?`<span class="dot" style="background:${esc(x.color)}"></span>`:''}<b>${esc(x.name)}</b>${m.mv?`<span class="mv ${m.mv>0?'up':'down'}" title="${m.mv>0?'Gagne':'Perd'} ${Math.abs(m.mv)} place(s)">${m.mv>0?'▲':'▼'}${Math.abs(m.mv)}</span>`:''} ${x.sub?`<span class="note" style="display:inline">· ${esc(x.sub)}</span>`:''}</span><span class="v">${nf.format(x.v)} <span class="note" style="display:inline">${esc(c.unit||'')}${c.target?' · '+Math.round(x.pct*100)+' %':''}</span></span><span class="bar"><i class="${x.pct>=1?'ok':''}" style="width:${m.pw}%" data-w="${Math.min(100,Math.round(x.pct*100))}"></i></span></li>`}).join('')+'</ol>'}
+function podium(list,c){const t=[list[1],list[0],list[2]];const cls=['p2','p1','p3'],n=[2,1,3];
+  return '<div class="podium" aria-label="Podium">'+t.map((x,i)=>`<div class="step ${cls[i]}">${x&&x.v>0?`<div class="nm">${esc(x.name)}</div><div class="sc">${nf.format(x.v)} ${esc(c.unit||'')}</div>`:'<div class="nm" style="color:var(--mut)">—</div><div class="sc">&nbsp;</div>'}<div class="blk">${n[i]}</div></div>`).join('')+'</div><div class="base"></div>'}
+let kindSel='indiv';
+const isEmp=()=>document.body.classList.contains('emp');
+const myId=()=>{if(!isEmp())return 'admin';try{return localStorage.getItem('raspail-me')||''}catch(e){return ''}};
+function chatHtml(){return `<div class="card chat"><div class="spread" style="margin-bottom:8px"><h3>Chat du challenge</h3><span class="live chatlive"><i></i>En direct</span></div><div id="chatList" class="chatlist" aria-live="polite"></div><form id="chatForm" class="chatf admin-only"><select id="chatAs" aria-label="Je suis"></select><input id="chatIn" maxlength="500" placeholder="Écrire un message…" autocomplete="off" aria-label="Message"><button>Envoyer</button></form></div>`}
+function patchChat(){const l=$('#chatList');const c=S.challenges.find(x=>x.id===sel);if(!l||!c)return;const me=myId();
+  const ms=S.chat.filter(m=>m.challengeId===c.id).sort((a,b)=>a.ts-b.ts).slice(-150);const atBottom=l.scrollHeight-l.scrollTop-l.clientHeight<60;
+  l.innerHTML=ms.length?ms.map(m=>{const a=m.author==='admin'?'🛡️ Admin':nameOf(emp(m.author));const t=new Date(m.ts);
+    return `<div class="msg${m.author===me?' me':''}${m.author==='admin'?' adm':''}"><div class="mh"><b>${esc(a)}</b><span>${t.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})} ${t.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</span>${!isEmp()?`<button type="button" class="x" data-del="${esc(m.id)}" aria-label="Supprimer ce message">×</button>`:''}</div><div class="mt">${esc(m.text)}</div></div>`}).join(''):`<p class="note" style="text-align:center;padding:20px 0">${isEmp()?'Aucun message pour l\'instant.':'Aucun message. Écrivez le premier message aux challengers !'}</p>`;
+  if(atBottom||!l.dataset.init){l.scrollTop=l.scrollHeight;l.dataset.init='1'}
+  l.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>drop('chat',b.dataset.del))}
+function bindChat(c){const f=$('#chatForm'),as=$('#chatAs');if(!f)return;const adm=!isEmp();if(!adm){patchChat();return}
+  if(adm){as.hidden=true}else{const me=myId();as.innerHTML=opt('','Je suis…',me)+S.employees.filter(e=>e.active!==false).map(e=>opt(e.id,nameOf(e),me)).join('');
+    as.onchange=()=>{try{localStorage.setItem('raspail-me',as.value)}catch(e){}patchChat()}}
+  f.onsubmit=async ev=>{ev.preventDefault();const i=$('#chatIn'),t=i.value.trim();if(!t)return;const author=adm?'admin':as.value;
+    if(!author){status('Choisissez d\'abord votre pseudo dans la liste « Je suis… » du chat.');as.focus();return}
+    try{await store.set('chat',uid(),{challengeId:c.id,author,text:t.slice(0,500),ts:Date.now()});i.value=''}catch(e){denied(e)}};
+  patchChat()}
+function vClassement(){const el=$('#v-classement');const list=visibleChallenges();const draft=$('#chatIn')?.value||'',chatFocus=document.activeElement&&document.activeElement.id==='chatIn';
+  if(!list.length){el.innerHTML='<h2>Aucun challenge pour l\'instant</h2><p class="note">'+(document.body.classList.contains('emp')?'Aucun challenge n\'a encore été lancé.':'Commencez par ajouter les challengers, puis créez un challenge.')+'</p><div class="row admin-only" style="margin-top:16px"><button id="goTeams">Ajouter les challengers</button><button class="ghost" id="goNew">Nouveau challenge</button></div>';
+    $('#goTeams')&&($('#goTeams').onclick=()=>location.hash='equipes');$('#goNew')&&($('#goNew').onclick=()=>editChallenge());return}
+  if(!sel||!list.find(c=>c.id===sel))sel=list[0].id;const c=list.find(x=>x.id===sel);const ks=kinds(c);if(!ks.includes(kindSel))kindSel=ks[0];
+  const r=rankFor(c,kindSel);const tot=indivRank(c).reduce((a,x)=>a+x.v,0);const days=c.end?Math.ceil((new Date(c.end+'T23:59:59')-new Date())/864e5):null;
+  const rw=(c.rewards||[]);
+  el.innerHTML=`<div class="chips" role="group" aria-label="Challenges">${list.map(x=>`<button class="chip sm" data-c="${esc(x.id)}" aria-pressed="${x.id===sel}">${esc(x.name)}</button>`).join('')}</div>
+  <div class="hero"><div>
+    <div class="row"><span class="tag ${c.status==='draft'?'draft':c.status==='done'?'done':''}">${STAT[c.status]||''}</span>${c.sector?`<span class="tag draft">${esc(c.sector)}</span>`:''}<span class="tag draft">${MODES[c.mode]||''}</span>${c.status==='active'?`<span class="live"><i></i>En direct${lastUpd?' · mis à jour à '+lastUpd.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):''}</span>`:''}</div>
+    <h2 style="margin-top:10px">${esc(c.name)}</h2>
+    <p class="note">Du ${fmtD(c.start)} au ${fmtD(c.end)}${days!==null&&c.status==='active'?(days>=0?' · encore '+days+' jour'+(days>1?'s':''):' · date de fin dépassée'):''}</p>
+    ${ks.length>1?`<div class="chips">${ks.map(k=>`<button class="chip sm" data-k="${k}" aria-pressed="${k===kindSel}">${k==='team'?'Équipes':'Individuel'}</button>`).join('')}</div>`:''}
+    ${podium(r,c)}
+    <div class="kpis"><div><b>${nf.format(tot)}</b><span>${esc(c.unit||'')} au total</span></div><div><b>${nf.format(c.target||0)}</b><span>objectif par personne</span></div><div><b>${r.filter(x=>x.pct>=1).length}</b><span>${kindSel==='team'?'équipes':'personnes'} à l'objectif</span></div></div>
+  </div><div>
+    <div class="spread" style="margin:0"><h3>Classement ${kindSel==='team'?'des équipes':'individuel'}</h3><button class="sm ghost admin-only" id="toEntry">Saisir les résultats</button></div>
+    ${rankList(r,c)}
+    ${c.rules?`<h3 style="margin-top:24px">Règles</h3><p style="white-space:pre-line">${esc(c.rules)}</p>`:''}
+    ${(c.help||[]).length?`<h3 style="margin-top:24px">Aide</h3>${c.help.map(h=>`<div class="rw help"><a href="${blobUrl(h)}" target="_blank" rel="noopener">${esc(h.name)}</a><span class="note" style="margin:0">${fmtSize(h.size)}</span></div>`).join('')}`:''}
+    <h3 style="margin-top:24px">Récompenses en jeu</h3>${rw.length?rw.map(x=>{const w=winnersFor(c,x);return`<div class="rw"><b style="flex:1 1 200px">${esc(x.title)}</b><span class="note" style="margin:0">${x.rule==='seuil'?'Dès '+nf.format(x.threshold||0)+' '+esc(c.unit||''):x.rule+(x.rule==='1'?'er':'e')+(x.scope==='team'?' équipe':'')}${x.desc?' · '+esc(x.desc):''}${c.status==='done'?' · Gagnant : '+(w.length?w.map(y=>esc(y.name)).join(', '):'aucun'):''}</span></div>`}).join(''):'<p class="note">Aucune récompense définie.</p>'}
+  </div></div>${chatHtml()}`;
+  bindChat(c);if(draft)$('#chatIn').value=draft;if(chatFocus)$('#chatIn').focus();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('.bar i[data-w]').forEach(i=>i.style.width=i.dataset.w+'%')));
+  el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{sel=b.dataset.c;kindSel='team';render()});
+  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{kindSel=b.dataset.k;render()});
+  $('#toEntry')&&($('#toEntry').onclick=()=>location.hash='saisie')}
+
+function vChallenges(){const el=$('#v-challenges');const list=visibleChallenges();
+  el.innerHTML=`<div class="spread"><h2>Challenges</h2><button class="admin-only" id="newC">Nouveau challenge</button></div>
+  ${list.length?'<div class="cards">'+list.map(c=>{const r=c.rewards||[];return`<div class="card"><div class="row"><span class="tag ${c.status==='draft'?'draft':c.status==='done'?'done':''}">${STAT[c.status]}</span><span class="note" style="margin:0">${c.sector?esc(c.sector)+' · ':''}${MODES[c.mode]}</span></div><h3 style="margin-top:8px">${esc(c.name)}</h3><p class="note">${fmtD(c.start)} → ${fmtD(c.end)} · objectif ${nf.format(c.target||0)} ${esc(c.unit||'')} / pers.<br>${c.mode==='individual'?'':teamsOf(c).length+' équipe(s) · '}${r.length} récompense(s)</p><div class="row" style="margin-top:10px"><button class="sm ghost" data-see="${esc(c.id)}">Voir</button><span class="admin-only row"><button class="sm ghost" data-ed="${esc(c.id)}">Modifier</button>${c.mode!=='individual'&&c.status!=='done'?`<button class="sm ghost" data-dr="${esc(c.id)}">Gérer les équipes</button>`:''}${c.status==='draft'?`<button class="sm" data-st="${esc(c.id)}" data-to="active">Lancer</button>`:c.status==='active'?`<button class="sm" data-st="${esc(c.id)}" data-to="done">Clôturer</button>`:`<button class="sm ghost" data-rw="${esc(c.id)}">Gagnants et remises</button>`}</span></div></div>`}).join('')+'</div>':'<p class="empty">Aucun challenge.</p>'}`;
+  $('#newC').onclick=()=>editChallenge();
+  el.querySelectorAll('[data-see]').forEach(b=>b.onclick=()=>{sel=b.dataset.see;location.hash='classement'});
+  el.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>editChallenge(S.challenges.find(c=>c.id===b.dataset.ed)));
+  el.querySelectorAll('[data-rw]').forEach(b=>b.onclick=()=>winnersDlg(S.challenges.find(c=>c.id===b.dataset.rw)));
+  el.querySelectorAll('[data-dr]').forEach(b=>b.onclick=()=>teamsDlg(S.challenges.find(c=>c.id===b.dataset.dr)));
+  el.querySelectorAll('[data-st]').forEach(b=>b.onclick=async()=>{const c=S.challenges.find(x=>x.id===b.dataset.st);
+    if(b.dataset.to==='done'){ask('Clôturer « '+c.name+' » ?','Le classement sera figé et les gagnants calculés selon les récompenses.',async()=>{if(await put('challenges',{...c,status:'done',closedOn:today()}))winnersDlg({...c,status:'done'})})}
+    else await put('challenges',{...c,status:'active'})})}
+
+function vSaisie(){const el=$('#v-saisie');const list=S.challenges.filter(c=>c.status!=='done');
+  if(!list.length){el.innerHTML='<h2>Saisie des résultats</h2><p class="empty">Aucun challenge en cours. Créez-en un dans l\'onglet Challenges.</p>';return}
+  if(!sel||!list.find(c=>c.id===sel))sel=list[0].id;const c=list.find(x=>x.id===sel);const ps=participants(c).sort((a,b)=>(team(tOf(c,a))?.name||'').localeCompare(team(tOf(c,b))?.name||'')||nameOf(a).localeCompare(nameOf(b)));
+  el.innerHTML=`<div class="spread"><h2>Saisie des résultats</h2><select id="selC" style="width:auto">${list.map(x=>`<option value="${esc(x.id)}" ${x.id===sel?'selected':''}>${esc(x.name)}${x.status==='draft'?' (brouillon)':''}</option>`).join('')}</select></div>
+  <p class="note">Total cumulé par personne, en ${esc(c.unit||'unités')}. Tapez la nouvelle valeur ou utilisez +1 ; chaque changement est enregistré tout de suite.</p>
+  ${ps.length?`<div class="scroll"><table class="stack sai"><thead><tr><th>Challenger</th>${c.mode==='individual'?'':'<th>Équipe</th>'}<th class="num">Résultat</th><th>Ajout rapide</th><th class="num">Objectif</th><th></th></tr></thead><tbody>${ps.map(e=>{const v=valOf(c,e);return`<tr data-e="${esc(e.id)}"><td class="nm"><b>${esc(nameOf(e))}</b></td>${c.mode==='individual'?'':`<td class="tm"><span class="dot" style="background:${esc(team(tOf(c,e))?.color||'#999')}"></span>${esc(team(tOf(c,e))?.name||'—')}</td>`}<td class="num in"><input type="number" min="0" step="any" inputmode="decimal" value="${v}" aria-label="Résultat de ${esc(nameOf(e))}"></td><td class="qk"><span class="row"><button class="sm ghost" data-add="1">+1</button><button class="sm ghost" data-add="5">+5</button><button class="sm ghost" data-add="-1" aria-label="Retirer 1">−1</button></span></td><td class="num pc">${c.target?Math.round(v/c.target*100)+' %':'—'}</td><td class="saved"></td></tr>`}).join('')}</tbody></table></div>`:'<p class="empty">Aucun participant : ajoutez des challengers actifs.</p>'}`;
+  $('#selC').onchange=e=>{sel=e.target.value;render()};
+  el.querySelectorAll('tr[data-e]').forEach(tr=>{const e=emp(tr.dataset.e),inp=tr.querySelector('input');
+    const commit=async v=>{v=Math.max(0,Number(v)||0);inp.value=v;const id=c.id+'__'+e.id;const old=S.scores.find(s=>s.id===id);if(old&&Number(old.value)===v)return;
+      tr.querySelector('.saved').textContent='…';if(await put('scores',{id,challengeId:c.id,employeeId:e.id,teamId:tOf(c,e),value:v,date:today()}))tr.querySelector('.saved').textContent='Enregistré'};
+    inp.onchange=()=>commit(inp.value);tr.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>commit((Number(inp.value)||0)+Number(b.dataset.add)))})}
+function patchSaisie(){const c=S.challenges.find(x=>x.id===sel);if(!c)return;$('#v-saisie').querySelectorAll('tr[data-e]').forEach(tr=>{const e=emp(tr.dataset.e);if(!e)return;const v=valOf(c,e),inp=tr.querySelector('input');if(document.activeElement!==inp)inp.value=v;tr.querySelector('.pc').textContent=c.target?Math.round(v/c.target*100)+' %':'—'})}
+
+function teamChallenges(t){return visibleChallenges().filter(c=>c.mode!=='individual'&&teamsOf(c).some(x=>x.id===t.id)).map(c=>{const r=teamRank(c),i=r.findIndex(x=>x.id===t.id);return`<span class="tag ${c.status==='done'?'done':c.status==='draft'?'draft':''}" title="${esc(STAT[c.status]||'')}">${esc(c.name)} · ${i===0?'1er':(i+1)+'e'}/${r.length} · ${nf.format(r[i].v)} ${esc(c.unit||'')}${c.target?' · '+Math.round(r[i].pct*100)+' %':''}</span>`})}
+function vEquipes(){const el=$('#v-equipes');const ts=S.teams.filter(t=>!t.archived);const arch=S.teams.filter(t=>t.archived);const free=S.employees.filter(e=>!team(e.teamId)||team(e.teamId).archived);
+  const empRows=es=>es.length?'<table class="stack"><thead><tr><th>Nom</th><th>Identifiant</th><th>Statut</th><th class="admin-only">Affectation</th></tr></thead><tbody>'+es.map(e=>`<tr><td><b>${esc(nameOf(e))}</b></td><td>${esc(e.email||'—')}</td><td>${e.active===false?'<span class="tag draft">Inactif</span>':'<span class="tag">Actif</span>'}</td><td class="admin-only"><span class="row" style="gap:6px"><select data-mv="${esc(e.id)}" style="width:auto;min-height:36px;padding:4px 8px" aria-label="Équipe de ${esc(nameOf(e))}">${opt('','Sans équipe',e.teamId)}${ts.map(t=>opt(t.id,t.name,e.teamId)).join('')}</select><button class="sm ghost" data-ee="${esc(e.id)}">Modifier</button></span></td></tr>`).join('')+'</tbody></table>':'<p class="note">Aucun membre.</p>';
+  el.innerHTML=`<div class="spread"><h2>Équipes et employés</h2><div class="row admin-only"><button id="newT">Nouvelle équipe</button><button class="ghost" id="newE">Ajouter un employé</button></div></div>
+  ${ts.length?'<div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr))">'+ts.map(t=>{const es=S.employees.filter(e=>e.teamId===t.id);return`<div class="card"><div class="spread" style="margin-bottom:8px"><div class="row"><span class="badge" style="background:${esc(t.color)}">${initials(t)}</span><div><h3 style="margin:0">${esc(t.name)}</h3><span class="note" style="margin:0">${es.filter(e=>e.active!==false).length} actif(s)${t.temporary?' · équipe temporaire'+(t.challengeId?' pour « '+esc(S.challenges.find(c=>c.id===t.challengeId)?.name||'?')+' »':''):''}</span></div></div><button class="sm ghost admin-only" data-et="${esc(t.id)}">Modifier</button></div>${(()=>{const tc=teamChallenges(t);return`<div class="row" style="gap:6px;margin:0 0 10px">${tc.length?tc.join(''):'<span class="note" style="margin:0">Inscrite à aucun challenge par équipe.</span>'}</div>`})()}${empRows(es)}</div>`}).join('')+'</div>':'<p class="empty">Aucune équipe. Créez par exemple « Agence Centre » ou « Plateau Fibre ».</p>'}
+  ${free.length?'<h3 style="margin:24px 0 8px">Sans équipe</h3>'+empRows(free):''}
+  <div class="card admin-only" style="margin-top:28px"><h3>Accès</h3><p style="margin:6px 0 0"><b>Admin</b> : vous, propriétaire de la page, et les personnes à qui vous la partagez avec le rôle « Éditeur ». Les admins créent les équipes, les challenges, saisissent les résultats et clôturent.<br><b>Employé</b> : les personnes à qui vous partagez la page en « Lecteur ». Elles voient les challenges lancés, le podium, les classements et les récompenses, sans pouvoir rien modifier ni voir les brouillons.</p><p class="note">Tout le monde arrive en consultation ; l'espace admin s'ouvre avec « Connexion admin ». Pour enregistrer des modifications, le compte doit aussi avoir le rôle Éditeur sur la page (bouton Partager).</p><button class="sm ghost" id="chgPw" style="margin-top:10px">Changer le mot de passe</button></div>
+  ${arch.length?'<div class="admin-only"><h3 style="margin:24px 0 8px">Équipes archivées</h3>'+arch.map(t=>`<div class="rw"><span class="badge" style="background:${esc(t.color)}">${initials(t)}</span><b style="flex:1 1 160px">${esc(t.name)}</b><button class="sm ghost" data-rs="${esc(t.id)}">Restaurer</button></div>`).join('')+'</div>':''}`;
+  $('#newT').onclick=()=>editTeam();$('#newE').onclick=()=>editEmp();$('#chgPw').onclick=()=>setupDlg();
+  el.querySelectorAll('[data-et]').forEach(b=>b.onclick=()=>editTeam(team(b.dataset.et)));
+  el.querySelectorAll('[data-ee]').forEach(b=>b.onclick=()=>editEmp(emp(b.dataset.ee)));
+  el.querySelectorAll('[data-mv]').forEach(s=>s.onchange=async()=>{const e=emp(s.dataset.mv);if(e&&await put('employees',{...e,teamId:s.value||null}))status(nameOf(e)+' rejoint '+(team(s.value)?.name||'« sans équipe »')+'. Ses scores déjà saisis restent acquis à son ancienne équipe.')});
+  el.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{const t=team(b.dataset.rs);if(t)put('teams',{...t,archived:false})})}
+
+/* ---------- formulaires ---------- */
+const dlg=$('#dlg'),form=$('#dlgForm');
+form.addEventListener('click',ev=>{const b=ev.target.closest('[data-emo]');if(b&&$('#eJ'))$('#eJ').value=b.dataset.emo});
+function open(html,onSave,onDel){form.innerHTML=html+`<div class="row" style="margin-top:20px;justify-content:flex-end">${onDel?'<button type="button" class="ghost" id="fDel" style="margin-right:auto;color:var(--warn);border-color:var(--warn)">Supprimer</button>':''}<button type="button" class="ghost" id="fCancel">Annuler</button><button type="submit">Enregistrer</button></div>`;
+  form.onsubmit=async e=>{e.preventDefault();const fd=Object.fromEntries(new FormData(form));fd._all=new FormData(form);if(await onSave(fd)!==false)dlg.close()};
+  $('#fCancel').onclick=()=>dlg.close();if(onDel)$('#fDel').onclick=()=>{dlg.close();onDel()};dlg.showModal();form.querySelector('input,select,textarea')?.focus()}
+function ask(title,txt,ok){form.innerHTML=`<h2>${esc(title)}</h2><p>${esc(txt)}</p><div class="row" style="justify-content:flex-end"><button type="button" class="ghost" id="aNo">Annuler</button><button type="button" id="aOk">Confirmer</button></div>`;$('#aNo').onclick=()=>dlg.close();$('#aOk').onclick=()=>{dlg.close();ok()};dlg.showModal()}
+const opt=(v,l,cur)=>`<option value="${esc(v)}" ${String(v)===String(cur)?'selected':''}>${esc(l)}</option>`;
+function editTeam(t){t=t||{id:uid(),name:'',color:COLORS[S.teams.length%COLORS.length],icon:'',temporary:false,challengeId:null,archived:false};
+  open(`<h2>${t.name?'Modifier l\'équipe':'Nouvelle équipe'}</h2><label for="tN">Nom</label><input id="tN" name="name" required value="${esc(t.name)}" placeholder="Agence Centre">
+  <div class="grid2"><div><label for="tC">Couleur</label><input id="tC" type="color" name="color" value="${esc(t.color)}" style="padding:4px"></div><div><label for="tI">Sigle (2 lettres)</label><input id="tI" name="icon" maxlength="2" value="${esc(t.icon||'')}" placeholder="AC"></div></div>
+  <label><input type="checkbox" name="temporary" ${t.temporary?'checked':''} style="width:auto;min-height:0;margin-right:8px">Équipe temporaire dédiée à un challenge</label>
+  <select name="challengeId" aria-label="Challenge de l'équipe temporaire">${opt('','— aucun challenge —',t.challengeId)}${S.challenges.map(c=>opt(c.id,c.name,t.challengeId)).join('')}</select>`,
+  f=>put('teams',{...t,name:f.name.trim(),color:f.color,icon:f.icon.trim(),temporary:!!f.temporary,challengeId:f.challengeId||null}),
+  S.teams.includes(t)?()=>ask('Archiver « '+t.name+' » ?','L\'équipe disparaît des listes. Ses membres passent « sans équipe » ; les scores déjà saisis restent.',()=>put('teams',{...t,archived:true})):null)}
+function editEmp(e){e=e||{id:uid(),pseudo:'',firstName:'',lastName:'',emoji:EMO[Math.floor(Math.random()*EMO.length)],teamId:null,active:true};
+  open(`<h2>${e.pseudo||e.firstName?'Modifier le challenger':'Ajouter un challenger'}</h2><label for="eF">Pseudo</label><input id="eF" name="pseudo" required maxlength="30" value="${esc(e.pseudo||e.firstName||'')}" placeholder="Ex. : La Fusée">
+  <label for="eJ">Émoji</label><div class="row" style="gap:10px"><input id="eJ" name="emoji" maxlength="32" value="${esc(e.emoji||'')}" style="width:84px;font-size:26px;text-align:center"><span class="note" style="margin:0;flex:1 1 220px">Tapez ou collez n'importe quel émoji (clavier émoji du téléphone, touche Windows + point sur PC, Ctrl + Cmd + Espace sur Mac), ou choisissez-en un ci-dessous.</span></div><div class="emogrid">${Object.entries(EMOCATS).map(([k,l])=>`<p class="note" style="margin:8px 0 2px">${k}</p><div class="row" style="gap:0">${l.map(x=>`<button type="button" class="emo" data-emo="${x}" aria-label="Choisir ${x}">${x}</button>`).join('')}</div>`).join('')}</div>
+  
+  <label><input type="checkbox" name="active" ${e.active!==false?'checked':''} style="width:auto;min-height:0;margin-right:8px">Profil actif</label>`,
+  f=>put('employees',{...e,pseudo:f.pseudo.trim(),firstName:f.pseudo.trim(),lastName:'',emoji:f.emoji.trim(),teamId:e.teamId||null,active:!!f.active}),
+  S.employees.includes(e)?()=>ask('Supprimer '+nameOf(e)+' ?','Préférez « inactif » pour garder ses résultats passés. La suppression retire aussi ses scores.',async()=>{for(const s of S.scores.filter(s=>s.employeeId===e.id))await drop('scores',s.id);drop('employees',e.id)}):null)}
+function editChallenge(c){const isNew=!c;c=c||{id:uid(),name:'',sector:'',rules:'',start:today(),end:'',mode:'individual',unit:'',target:10,status:'draft',teamIds:[],rewards:[]};
+  const rws=(c.rewards||[]).map(r=>({...r}));const helps=[...(c.help||[])];
+  const rwHtml=()=>rws.map((r,i)=>`<div class="card" style="padding:10px;margin-top:8px" data-ri="${i}"><div class="grid2"><div><label>Récompense</label><input data-f="title" value="${esc(r.title)}" placeholder="Carte cadeau 100 €"></div><div><label>Attribuée à</label><select data-f="rule">${opt('1','1re place',r.rule)}${opt('2','2e place',r.rule)}${opt('3','3e place',r.rule)}${opt('seuil','Tous ceux qui atteignent un seuil',r.rule)}</select></div><div><label>Classement</label><select data-f="scope">${opt('indiv','Individuel',r.scope)}${opt('team','Équipe',r.scope)}</select></div><div><label>Seuil (si seuil)</label><input data-f="threshold" type="number" min="0" value="${esc(r.threshold||'')}"></div></div><label>Description</label><input data-f="desc" value="${esc(r.desc||'')}"><button type="button" class="sm ghost" data-rd="${i}" style="margin-top:8px">Retirer</button></div>`).join('');
+  open(`<h2>${isNew?'Nouveau challenge':'Modifier le challenge'}</h2>
+  
+  <label for="cN">Nom</label><input id="cN" name="name" required value="${esc(c.name)}" placeholder="Ex. : Challenge cartes de décembre">
+  <label for="cR">Règles</label><textarea id="cR" name="rules" rows="3">${esc(c.rules||'')}</textarea>
+  <div class="grid2"><div><label for="cD">Début</label><div class="row" style="gap:6px;flex-wrap:nowrap"><input id="cD" type="date" name="start" required value="${esc(c.start)}"><button type="button" class="calbtn" data-cal="start" aria-label="Choisir la date de début dans le calendrier"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" fill="none"/><rect x="7" y="13" width="3" height="3" fill="currentColor"/></svg></button></div></div><div><label for="cF">Fin</label><div class="row" style="gap:6px;flex-wrap:nowrap"><input id="cF" type="date" name="end" required value="${esc(c.end)}"><button type="button" class="calbtn" data-cal="end" aria-label="Choisir la date de fin dans le calendrier"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" fill="none"/><rect x="7" y="13" width="3" height="3" fill="currentColor"/></svg></button></div></div><div style="grid-column:1/-1"><div id="cal" class="cal" aria-label="Calendrier" hidden></div></div>
+  <div><label for="cU">Unité suivie</label><input id="cU" name="unit" required value="${esc(c.unit)}" placeholder="ventes, contrats, points…"></div><div><label for="cO">Objectif par personne</label><input id="cO" type="number" min="0" step="any" name="target" required value="${esc(c.target)}"></div>
+  <div><label for="cM">Mode</label><select id="cM" name="mode">${opt('individual','Individuel',c.mode==='individual'?'individual':'team')}${opt('team','En équipe',c.mode==='individual'?'individual':'team')}</select></div><div><label for="cT">Statut</label><select id="cT" name="status">${Object.entries(STAT).map(([k,v])=>opt(k,v,c.status)).join('')}</select></div></div>
+  <div id="cTeamBox"><label for="cE">Équipes</label><select id="cE" name="draw">${teamsOf(c).length?opt('','Garder les '+teamsOf(c).length+' équipes déjà tirées',''):opt('','Tirer les équipes plus tard','')}<optgroup label="Par nombre d'équipes">${Array.from({length:TNAMES.length-1},(_,i)=>i+2).map(n=>opt(n,(teamsOf(c).length?'Refaire le tirage : ':'Tirer au sort ')+n+' équipes',teamsOf(c).length?'':2)).join('')}</optgroup><optgroup label="Par taille d'équipe">${[2,3,4,5,6,8,10].map(k=>opt('s'+k,(teamsOf(c).length?'Refaire le tirage : ':'Tirer au sort ')+'équipes de '+k+' personnes','')).join('')}</optgroup><optgroup label="À la main">${opt('manual','Choisir les équipes moi-même','')}</optgroup></select><p class="note">Le tirage répartit au hasard tous les challengers actifs dès l'enregistrement (jamais plus d'équipes que de challengers). Avec « Choisir moi-même », l'écran de composition s'ouvre juste après.</p></div>
+  <p id="cErr" class="note" style="color:var(--warn);font-weight:600" role="alert"></p><h3 style="margin-top:20px">Aide</h3><p class="note">Déposez les fichiers d'aide du challenge (PDF, images, fiches produit…). Les challengers pourront les ouvrir depuis le classement.</p><div id="hpDrop" class="drop">Glissez vos fichiers ici ou <label for="hpIn" style="display:inline;color:var(--navy);text-decoration:underline;cursor:pointer;margin:0">parcourez</label><input id="hpIn" type="file" multiple hidden></div><p id="hpMsg" class="note" style="color:var(--warn)" role="status"></p><div id="hpBox"></div>
+  <h3 style="margin-top:20px">Récompenses</h3><div id="rwBox">${rwHtml()}</div><button type="button" class="sm ghost" id="rwAdd" style="margin-top:8px">Ajouter une récompense</button>`,
+  async f=>{if(f.end<f.start){$('#cErr').textContent='La date de fin doit être après la date de début.';$('#cF').focus();return false}
+    form.querySelectorAll('[data-ri]').forEach(d=>{const r=rws[d.dataset.ri];d.querySelectorAll('[data-f]').forEach(i=>r[i.dataset.f]=i.value)});
+    const obj={...c,name:f.name.trim(),sector:c.sector||'',rules:f.rules,start:f.start,end:f.end,unit:f.unit.trim(),target:Number(f.target)||0,mode:f.mode,status:f.status,teamIds:c.teamIds||[],help:helps,rewards:rws.filter(r=>r.title&&r.title.trim()).map(r=>({id:r.id||uid(),title:r.title.trim(),desc:r.desc||'',rule:r.rule||'1',scope:r.scope||'indiv',threshold:Number(r.threshold)||0,delivered:r.delivered||{}}))};
+    const ok=await put('challenges',obj);if(ok&&f.mode==='team'&&drawN(f.draw))await doDraw(obj,drawN(f.draw));else if(ok&&f.mode==='team'&&f.draw==='manual')setTimeout(()=>teamsDlg(obj),80);return ok},
+  isNew?null:()=>ask('Supprimer « '+c.name+' » ?','Le challenge et tous ses résultats saisis seront effacés.',async()=>{for(const s of S.scores.filter(s=>s.challengeId===c.id))await drop('scores',s.id);drop('challenges',c.id)}));
+  const sync=()=>form.querySelectorAll('[data-ri]').forEach(d=>{const r=rws[d.dataset.ri];d.querySelectorAll('[data-f]').forEach(i=>r[i.dataset.f]=i.value)});
+  const bind=()=>{form.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>{sync();rws.splice(b.dataset.rd,1);$('#rwBox').innerHTML=rwHtml();bind()})};bind();
+  $('#rwAdd').onclick=()=>{sync();rws.push({id:uid(),title:'',rule:String(Math.min(rws.length+1,3)),scope:'indiv',desc:''});$('#rwBox').innerHTML=rwHtml();bind()};
+  let vm=($('#cD').value||today()).slice(0,7),nextPick='start';const pad=n=>String(n).padStart(2,'0');
+  const cal=()=>{const [y,m]=vm.split('-').map(Number),first=new Date(y,m-1,1),off=(first.getDay()+6)%7,dim=new Date(y,m,0).getDate(),s0=$('#cD').value,e0=$('#cF').value,t=today();
+    let h=`<div class="calh"><button type="button" class="sm ghost" data-mv="-1" aria-label="Mois précédent">‹</button><b>${first.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}</b><button type="button" class="sm ghost" data-mv="1" aria-label="Mois suivant">›</button></div><div class="calg">${['L','M','M','J','V','S','D'].map(d=>`<span class="dow">${d}</span>`).join('')}${'<span></span>'.repeat(off)}`;
+    for(let d=1;d<=dim;d++){const iso=y+'-'+pad(m)+'-'+pad(d);const cl=[iso===s0?'s':'',iso===e0?'e':'',s0&&e0&&iso>s0&&iso<e0?'in':'',iso===t?'today':''].join(' ');h+=`<button type="button" class="day ${cl}" data-day="${iso}" aria-label="${d}">${d}</button>`}
+    $('#cal').innerHTML=h+`</div><p class="note" style="margin:8px 0 0">${s0&&e0?'Du '+fmtD(s0)+' au '+fmtD(e0)+' · ':''}${nextPick==='start'?(s0&&e0?'Cliquez sur une date pour changer la période.':'Cliquez sur la date de début.'):'Cliquez maintenant sur la date de fin.'}</p>`};
+  $('#cal').onclick=ev=>{const mv=ev.target.closest('[data-mv]');if(mv){let [y,m]=vm.split('-').map(Number);m+=Number(mv.dataset.mv);if(m<1){m=12;y--}if(m>12){m=1;y++}vm=y+'-'+pad(m);cal();return}
+    const d=ev.target.closest('[data-day]');if(!d)return;const v=d.dataset.day;
+    if(nextPick==='start'||v<$('#cD').value){$('#cD').value=v;if($('#cF').value&&$('#cF').value<v)$('#cF').value='';nextPick='end'}else{$('#cF').value=v;nextPick='start';setTimeout(()=>{$('#cal').hidden=true},300)}$('#cErr').textContent='';cal()};
+  form.querySelectorAll('[data-cal]').forEach(b=>b.onclick=()=>{const c2=$('#cal');if(!c2.hidden&&nextPick===b.dataset.cal){c2.hidden=true;return}nextPick=b.dataset.cal==='end'&&$('#cD').value?'end':'start';const v=$(b.dataset.cal==='end'?'#cF':'#cD').value||$('#cD').value;if(v)vm=v.slice(0,7);c2.hidden=false;cal()});
+  $('#cD').onchange=$('#cF').onchange=()=>{if($('#cD').value)vm=$('#cD').value.slice(0,7);cal()};cal();
+  const tb=()=>{$('#cTeamBox').hidden=$('#cM').value!=='team'};tb();$('#cM').onchange=tb;
+  const hpBind=()=>{$('#hpBox').innerHTML=helps.map((h,i)=>`<div class="rw help"><a href="${blobUrl(h)}" target="_blank" rel="noopener">${esc(h.name)}</a><span class="note" style="margin:0">${fmtSize(h.size)}</span><button type="button" class="sm ghost" data-hd="${i}">Retirer</button></div>`).join('');form.querySelectorAll('[data-hd]').forEach(b=>b.onclick=()=>{helps.splice(Number(b.dataset.hd),1);hpBind()})};hpBind();
+  const dz=$('#hpDrop'),msg=t=>{$('#hpMsg').textContent=t};
+  const up=async files=>{if(!sb){msg('Le dépôt de fichiers demande la base Supabase.');return}msg('');
+    for(const f of files){dz.dataset.busy='envoi de '+f.name+'…';try{const path=c.id+'/'+uid()+'-'+(f.name.normalize('NFD').replace(/[^\w.-]+/g,'_').slice(-80)||'fichier');const{error}=await sb.storage.from('aide').upload(path,f,{contentType:f.type||undefined});if(error)throw error;const url=sb.storage.from('aide').getPublicUrl(path).data.publicUrl;helps.push({id:path,name:f.name,size:f.size,type:f.type||'',url})}catch(e){msg('Envoi impossible pour '+f.name+' : '+(e&&e.message||e))}}
+    dz.dataset.busy='';hpBind()};
+  dz.ondragover=e=>{e.preventDefault();dz.classList.add('on')};dz.ondragleave=()=>dz.classList.remove('on');
+  dz.ondrop=e=>{e.preventDefault();dz.classList.remove('on');up([...e.dataTransfer.files])};
+  $('#hpIn').onchange=e=>{up([...e.target.files]);e.target.value=''}}
+function winnersDlg(c){c=S.challenges.find(x=>x.id===c.id)||c;const rws=c.rewards||[];
+  open(`<h2>Gagnants · ${esc(c.name)}</h2><p class="note">Calculés à partir du classement final. Cochez chaque récompense une fois remise.</p>${rws.length?rws.map(r=>{const w=winnersFor(c,r);return`<div class="rw" style="display:block"><b>${esc(r.title)}</b>${w.length?w.map(x=>`<label style="font-weight:500;margin:6px 0 0"><input type="checkbox" name="d:${esc(r.id)}:${esc(x.id)}" ${r.delivered&&r.delivered[x.id]?'checked':''} style="width:auto;min-height:0;margin-right:8px">${esc(x.name)} · ${nf.format(x.v)} ${esc(c.unit||'')} · remise effectuée</label>`).join(''):'<p class="note">Aucun gagnant.</p>'}</div>`}).join(''):'<p>Aucune récompense définie pour ce challenge.</p>'}`,
+  f=>put('challenges',{...c,rewards:rws.map(r=>{const d={};winnersFor(c,r).forEach(x=>{if(f._all.get('d:'+r.id+':'+x.id))d[x.id]=true});return{...r,delivered:d}})}))}
+
+/* ---------- challengers et tirage au sort ---------- */
+const TNAMES=['Verte','Bleue','Orange','Violette','Rouge','Turquoise','Grise','Rose','Jaune','Marine','Corail','Olive','Lilas','Ambre','Menthe','Bordeaux','Ciel','Sable','Émeraude','Cerise'];
+const drawN=v=>{v=String(v||'');if(!v||v==='manual')return 0;if(v[0]==='s'){const a=S.employees.filter(e=>e.active!==false).length;return Math.max(2,Math.round(a/Number(v.slice(1))))}return Number(v)||0};
+const TCOL=['#3d8689','#1d2183','#d9822b','#7b4fa0','#c0392b','#2bb3a0','#5d6361','#c2477a','#c9a227','#16325c','#e5735a','#7a8a3a','#a58bd0','#d99a2b','#5cc9a7','#7d1f3a','#5aa9e6','#b89f78','#1f8a5b','#b5174a'];
+async function doDraw(c,n){const ps=S.employees.filter(e=>e.active!==false);if(ps.length<2){status('Ajoutez au moins 2 challengers actifs avant le tirage.');return false}
+  n=Math.max(2,Math.min(TNAMES.length,ps.length,n||2));const sh=[...ps];for(let i=sh.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[sh[i],sh[j]]=[sh[j],sh[i]]}
+  for(const t of S.teams.filter(t=>t.challengeId===c.id))await drop('teams',t.id);
+  const ts=Array.from({length:n},(_,i)=>({id:uid(),name:'Équipe '+TNAMES[i],color:TCOL[i],icon:TNAMES[i].slice(0,2),temporary:true,challengeId:c.id,archived:false}));
+  for(const t of ts)if(!await put('teams',t))return false;
+  const assign={};sh.forEach((e,i)=>assign[e.id]=ts[i%n].id);
+  const ok=await put('challenges',{...c,mode:c.mode==='individual'?'team':c.mode,teamIds:ts.map(t=>t.id),assign});
+  if(ok){sel=c.id;kindSel='team';status('Équipes tirées au sort : '+ts.map(t=>t.name+' ('+sh.filter(e=>assign[e.id]===t.id).length+')').join(', ')+'.')}return ok}
+function teamsDlg(c){c=S.challenges.find(x=>x.id===c.id)||c;const ps=S.employees.filter(e=>e.active!==false).sort((a,b)=>nameOf(a).localeCompare(nameOf(b)));
+  if(ps.length<2){status('Ajoutez au moins 2 challengers actifs avant de composer les équipes.');return}
+  const cur=teamsOf(c),max=Math.min(TNAMES.length,ps.length);let n=Math.max(2,Math.min(max,cur.length||2));const pick={};
+  ps.forEach(e=>{const t=(c.assign||{})[e.id];pick[e.id]=cur.findIndex(x=>x.id===t)});
+  open(`<h2>Équipes · ${esc(c.name)}</h2><div class="row"><label for="tNb" style="margin:0">Nombre d'équipes</label><select id="tNb" style="width:auto">${Array.from({length:max-1},(_,i)=>opt(i+2,i+2,n)).join('')}</select><button type="button" class="sm" id="tRand">Tirer au sort</button></div><p class="note">Choisissez l'équipe de chaque challenger, ou tirez au sort puis ajustez à la main.</p><p id="tSum" class="note" style="font-weight:600"></p><div id="tGrid"></div><p id="tErr" class="note" style="color:var(--warn);font-weight:600" role="alert"></p>`,
+  async()=>{for(let i=0;i<n;i++)if(!ps.some(e=>pick[e.id]===i)){$('#tErr').textContent="L'équipe "+TNAMES[i]+" n'a aucun membre.";return false}
+    const ts=Array.from({length:n},(_,i)=>({...(cur[i]||{id:uid(),temporary:true,challengeId:c.id,archived:false}),name:'Équipe '+TNAMES[i],color:TCOL[i],icon:TNAMES[i].slice(0,2)}));
+    for(const t of ts)if(!await put('teams',t))return false;
+    for(const t of S.teams.filter(t=>t.challengeId===c.id&&!ts.some(x=>x.id===t.id)))await drop('teams',t.id);
+    const assign={};ps.forEach(e=>{if(pick[e.id]>=0)assign[e.id]=ts[pick[e.id]].id});
+    const ok=await put('challenges',{...c,mode:'team',teamIds:ts.map(t=>t.id),assign});
+    if(ok){sel=c.id;kindSel='team';status('Équipes enregistrées : '+ts.map((t,i)=>t.name+' ('+ps.filter(e=>pick[e.id]===i).length+')').join(', ')+'.')}return ok});
+  form.querySelector('[type=submit]').textContent='Enregistrer les équipes';
+  const sum=()=>{$('#tSum').textContent=Array.from({length:n},(_,i)=>'Équipe '+TNAMES[i]+' : '+ps.filter(e=>pick[e.id]===i).length).join(' · ')+(ps.some(e=>pick[e.id]<0)?' · sans équipe : '+ps.filter(e=>pick[e.id]<0).length:'')};
+  const grid=()=>{$('#tGrid').innerHTML=ps.map(e=>`<div class="rw" style="padding:6px 0"><b style="flex:1 1 140px">${esc(nameOf(e))}</b><select data-pk="${esc(e.id)}" style="width:auto;min-height:40px;padding:6px 10px">${opt(-1,'Sans équipe',pick[e.id])}${Array.from({length:n},(_,i)=>opt(i,'Équipe '+TNAMES[i],pick[e.id])).join('')}</select></div>`).join('');
+    form.querySelectorAll('[data-pk]').forEach(x=>x.onchange=()=>{pick[x.dataset.pk]=Number(x.value);$('#tErr').textContent='';sum()});sum()};
+  const rand=()=>{const sh=[...ps];for(let i=sh.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[sh[i],sh[j]]=[sh[j],sh[i]]}sh.forEach((e,i)=>pick[e.id]=i%n);$('#tErr').textContent='';grid()};
+  $('#tNb').onchange=()=>{n=Number($('#tNb').value);ps.forEach(e=>{if(pick[e.id]>=n)pick[e.id]=-1});grid()};$('#tRand').onclick=rand;
+  if(ps.every(e=>pick[e.id]<0))rand();else grid()}
+function drawDlg(c){if(!c)return;const ps=S.employees.filter(e=>e.active!==false);const has=S.scores.some(s=>s.challengeId===c.id&&Number(s.value));
+  if(ps.length<2){status('Ajoutez au moins 2 challengers actifs avant le tirage.');return}
+  open(`<h2>Tirer les équipes au sort</h2><p class="note">${ps.length} challengers actifs pour « ${esc(c.name)} ».${teamsOf(c).length?' Un nouveau tirage remplace les équipes actuelles de ce challenge.':''}${has?' Des résultats sont déjà saisis : les scores individuels restent, les scores d\'équipe seront recalculés.':''}</p><label for="dN">Nombre d'équipes</label><input id="dN" type="number" name="n" min="2" max="${Math.min(TNAMES.length,ps.length)}" value="2" required>`,
+  f=>doDraw(c,Number(f.n)||2));
+  form.querySelector('[type=submit]').textContent='Tirer au sort'}
+function vChallengers(){const el=$('#v-equipes');const es=[...S.employees].sort((a,b)=>nameOf(a).localeCompare(nameOf(b)));const isEmp=document.body.classList.contains('emp');
+  const live=S.challenges.filter(c=>c.mode!=='individual'&&teamsOf(c).length&&(!isEmp||c.status!=='draft'));
+  el.innerHTML=`<div class="spread"><h2>Challengers</h2><button class="admin-only" id="newE">Ajouter un challenger</button></div>
+  ${es.length?`<div class="card"><table class="stack"><thead><tr><th>Challenger</th><th>Statut</th><th class="admin-only"></th></tr></thead><tbody>${es.map(e=>`<tr><td><b>${esc(nameOf(e))}</b></td><td>${e.active===false?'<span class="tag draft">Inactif</span>':'<span class="tag">Actif</span>'}</td><td class="admin-only"><button class="sm ghost" data-ee="${esc(e.id)}">Modifier</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Aucun challenger pour l\'instant. Ajoutez les participants : les équipes seront ensuite tirées au sort pour chaque challenge.</p>'}
+  <div class="spread" style="margin-top:32px"><h2>Équipes des challenges</h2></div>
+  ${live.length?live.map(c=>`<h3 style="margin:16px 0 10px">${esc(c.name)} <span class="note" style="display:inline">· ${STAT[c.status]||''}</span></h3><div class="cards">${teamsOf(c).map(t=>{const m=es.filter(e=>tOf(c,e)===t.id);return`<div class="card"><div class="row" style="margin-bottom:8px"><span class="badge" style="background:${esc(t.color)}">${initials(t)}</span><b>${esc(t.name)}</b><span class="note" style="margin:0">${m.length} membre${m.length>1?'s':''}</span></div><p style="margin:0">${m.map(e=>esc(nameOf(e))).join(', ')||'<span class="note">Aucun membre</span>'}</p></div>`}).join('')}</div>`).join(''):'<p class="note">Aucune équipe pour l\'instant. Sur la carte d\'un challenge en équipe, onglet Challenges, utilisez « Gérer les équipes ».</p>'}
+  <div class="card admin-only" style="margin-top:28px"><h3>Accès</h3><p style="margin:6px 0 0">Tout le monde arrive en consultation. L'espace admin s'ouvre avec « Connexion admin ».</p><button class="sm ghost" id="chgPw" style="margin-top:10px">Changer le mot de passe</button></div>`;
+  $('#newE').onclick=()=>editEmp();$('#chgPw').onclick=()=>setupDlg();
+  el.querySelectorAll('[data-ee]').forEach(b=>b.onclick=()=>editEmp(emp(b.dataset.ee)))}
+
+/* ---------- navigation ---------- */
+const VIEWS=['classement','challenges','saisie','equipes'];
+function render(){if(dlg.open)return;const emp=document.body.classList.contains('emp');let h=location.hash.slice(1);if(!VIEWS.includes(h)||(emp&&h==='saisie'))h='classement';view=h;
+  VIEWS.forEach(v=>$('#v-'+v).hidden=v!==h);document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h));
+  ({classement:vClassement,challenges:vChallenges,saisie:vSaisie,equipes:vChallengers})[h]()}
+dlg.addEventListener('close',()=>render());
+function setRole(r){document.body.classList.toggle('emp',r==='emp');$('#login').textContent=r==='emp'?'Connexion admin':'Déconnexion';render()}
+$('#login').onclick=()=>{if(!document.body.classList.contains('emp')){logout();return}if(!store){status('Chargement en cours, réessayez dans un instant.');return}loginDlg()};
+addEventListener('hashchange',render);
+document.body.classList.add('emp');
+function start(s){store=s;
+  status(s.kind==='db'?'':'Mode local : les données restent dans ce navigateur (base partagée indisponible).',s.kind!=='db');
+  COLS.forEach(c=>s.sub(c,rows=>{S[c]=rows;if(c==='scores')lastUpd=new Date();if(c==='chat'){if(view==='classement')patchChat();return}if(c==='scores'&&view==='saisie'&&$('#v-saisie').querySelector('tr[data-e]')){patchSaisie();return}render()},e=>status('Lecture impossible : '+(e&&e.message||e),true)))}
+render();
+(async()=>{const ok=window.supabase&&CFG.url&&CFG.key&&!/VOTRE/i.test(CFG.url+CFG.key);
+  if(!ok){start(localStore());status('Mode local : la base Supabase n\'est pas encore branchée (fichier config.js). Les données restent dans ce navigateur.',true);return}
+  sb=window.supabase.createClient(CFG.url,CFG.key,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true}});
+  const s=supaStore(sb);try{await s.init()}catch(e){status('Connexion à la base impossible : '+(e&&e.message||e),true)}
+  start(s);
+  try{const{data}=await sb.auth.getSession();if(data&&data.session)setRole('dir')}catch(e){}
+  sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&!document.body.classList.contains('emp'))setRole('emp')})})();
+}
+</script>
+</body>
+</html>
